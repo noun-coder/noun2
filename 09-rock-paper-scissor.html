@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rock, Paper, Scissors</title>
+    <style>
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 5px;
+        border: none;
+        cursor: pointer;
+      }
+      .r {
+        background-color: #ae6313; /* Red for Rock */
+        color: white;
+      }
+      .p {
+        background-color: #eaedea; /* Green for Paper */
+        color: rgb(0, 0, 0);
+      }
+      .s {
+        background-color: #f34b21; /* Blue for Scissors */
+        color: rgb(250, 248, 248);
+      }
+    </style>
+  </head>
+  <body>
+    <p>Welcome to Rock, Paper, Scissors!</p>
+    <p>Choose your move:</p>
+    
+    <button onclick="playGame('rock')" class="r">Rock</button>
+    <button onclick="playGame('paper')" class="p">Paper</button>
+    <button onclick="playGame('scissors')" class="s">Scissors</button>
+    <p class="jsresult"></p>
+    <p class="jsmove"></p>
+    <p class="jsscore"></p>
+    <button onclick="score.wins = 0; score.losses = 0; score.tie = 0; localStorage.removeItem('score'); 
+    updateScore();resetScore();"class="reset">Reset Score</button>
+
+    <script> 
+    function resetScore() {
+      const resetButton = document.querySelector('.reset');
+      if(resetButton.innerText === 'Reset Score') {
+        resetButton.innerHTML = 'Score Reseted';
+        } else {
+          resetButton.innerHTML = 'Reset Score';
+        }
+    }
+
+        const score = JSON.parse(localStorage.getItem('score')) || { wins: 0, losses: 0, tie: 0 };
+        updateScore();
+      function playGame(move) {
+
+        const random = Math.random();
+        let compmove = '';
+
+        if (random < 1/3 && random >= 0) {
+          compmove = 'rock';
+        } else if (random < 2/3 && random >= 1/3) {
+          compmove = 'paper';
+        } else {
+          compmove = 'scissors';
+        }
+
+        if (move === compmove) {
+score.tie++
+          document.querySelector('.jsresult').innerHTML = "It's a tie!";
+          document.querySelector('.jsmove').innerHTML = `You both chose ${move}.`;
+          
+        } else if (move === 'rock' && compmove === 'scissors') {
+score.wins++
+          document.querySelector('.jsresult').innerHTML = "You win!";
+          document.querySelector('.jsmove').innerHTML = `You - ${move}, computer - ${compmove}.`;
+          
+
+        } else if (move === 'paper' && compmove === 'rock') {
+score.wins++
+          document.querySelector('.jsresult').innerHTML = "You win!";
+          document.querySelector('.jsmove').innerHTML = `You - ${move}, computer - ${compmove}`; 
+          
+
+        } else if (move === 'scissors' && compmove === 'paper') {
+score.wins++
+          document.querySelector('.jsresult').innerHTML = "You win!";
+          document.querySelector('.jsmove').innerHTML = `You - ${move}, computer - ${compmove}.`;
+          
+
+        } else {
+score.losses++
+          document.querySelector('.jsresult').innerHTML = "You lose!";
+          document.querySelector('.jsmove').innerHTML = `You - ${move}, computer - ${compmove}.`;
+          
+
+        }
+updateScore();
+localStorage.setItem('score', JSON.stringify(score)); 
+      }
+
+      function updateScore() {
+        const scoreElement = document.querySelector('.jsscore');
+        scoreElement.innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.tie}`;
+      }
+      
+
+    </script>
+  </body>
+</html>
